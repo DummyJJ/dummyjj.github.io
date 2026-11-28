@@ -1,0 +1,58 @@
+/* ---------- p02 phone player pane ---------- */
+.phone-pane {
+  position: absolute; z-index: 4; top: 0; bottom: 0; right: 5vw; margin-block: auto;
+  height: min(86vh, 120vw); aspect-ratio: 3 / 4;
+  visibility: hidden; /* shown by the s2 timeline */
+  outline: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .phone-pane { left: 0; right: 0; margin-inline: auto; height: min(78vh, 125vw); }
+}
+.phone-pane:focus-visible .phone-art { outline: 3px dashed var(--ink); outline-offset: 6px; }
+.phone-art {
+  position: relative; width: 100%; height: 100%;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  background: #fff; outline: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink);
+  overflow: hidden;
+}
+.phone-art > img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.thumb { z-index: 3; transform-origin: 6.2% 61.5%; } /* THUMB_PIVOT_PCT in tools/build.py */
+
+/* live screen UI: a 300x680 box mapped edge-to-edge onto the tilted screen by js/player.js */
+.screen {
+  position: absolute; left: 0; top: 0; width: 300px; height: 680px; z-index: 2;
+  transform-origin: 0 0;
+  display: flex; flex-direction: column; gap: 16px; padding: 74px 24px 44px;
+  background: #f4f2ee;
+  background-image: radial-gradient(rgba(0,0,0,.12) .8px, transparent 1.1px); background-size: 4px 4px;
+  border-radius: 36px; color: var(--ink); overflow: hidden;
+  font-family: "Shippori Mincho", serif;
+}
+.screen .notch { /* drawn on top so the player can fill the screen edge to edge */
+  position: absolute; top: 0; left: 50%; width: 52%; height: 44px; transform: translateX(-50%);
+  background: #111; border-radius: 0 0 22px 22px;
+}
+.screen .cover { -webkit-user-drag: none; pointer-events: none; width: 100%; aspect-ratio: 1; object-fit: cover; outline: 3px solid var(--ink); background: #fff; }
+.song-title { font-weight: 800; font-size: 22px; line-height: 1.15; min-height: 2.3em; }
+.song-sub { font: 600 11px/1 system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; margin-top: -8px; }
+.bar { height: 10px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; cursor: pointer; }
+.bar-fill { height: 100%; width: 0; background: var(--ink); }
+.controls { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+.controls button {
+  width: 76px; height: 76px; border-radius: 50%; /* ≥ 44px on screen even when the phone is small */
+  border: 3px solid var(--ink); background: #fff; color: var(--ink);
+  font: 800 22px/1 system-ui, sans-serif; cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.controls .play { width: 88px; height: 88px; font-size: 28px; background: var(--ink); color: #fff; }
+.controls button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.controls button:disabled { opacity: .4; cursor: not-allowed; }
+
+.swipe-hint {
+  position: absolute; left: 50%; bottom: -2.2em; transform: translateX(-50%);
+  font: 700 12px/1 system-ui, sans-serif; letter-spacing: .3em; white-space: nowrap;
+}
+
+.swipe-hint { animation: hint 1.4s ease-in-out infinite; }
+@keyframes hint { 0%, 100% { letter-spacing: .3em; opacity: .55; } 50% { letter-spacing: .5em; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .swipe-hint { animation: none; } }

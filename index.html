@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liang Wei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/player.css?v=23">
+<link rel="stylesheet" href="css/overlay.css?v=26">
+</head>
+<body>
+<div class="progress"></div>
+
+
+<section class="scene" id="s1" style="height:400vh">
+  <div class="stage">
+    <div class="wrap">
+      <div class="frame">
+        <img class="layer bg" src="assets/panels/p01/bg.webp?v=23" alt="Mount Fuji over a wide field, a tiny figure sitting in the grass">
+        <img class="layer fg" src="assets/panels/p01/fg.webp?v=23" alt="">
+      </div>
+      <div class="title">
+        <h1>LIANG WEI</h1>
+        <p>makes things · loves songs · takes naps</p>
+        <p class="jp">ひるね</p>
+      </div>
+      <span class="menacing" aria-hidden="true" style="left:71%; top:6%; --d:0s">ゴゴ</span>
+      <span class="menacing" aria-hidden="true" style="left:84%; top:13%; --d:.35s">ゴゴ</span>
+      <span class="menacing" aria-hidden="true" style="left:76%; top:20%; --d:.7s">ゴ</span>
+      <span class="menacing" aria-hidden="true" style="left:91%; top:3%; --d:1.05s">ゴ</span>
+    </div>
+    <div class="hint">Scroll</div>
+  </div>
+</section>
+
+<section class="scene" id="s2" style="height:600vh">
+  <div class="stage">
+    <div class="wrap">
+      <span class="tag">02</span>
+      <div class="frame">
+        <img class="layer bg" src="assets/panels/p02/bg.webp?v=23" alt="" loading="lazy">
+        <img class="layer fg" src="assets/panels/p02/fg.webp?v=23" alt="A boy seen from behind, looking at his phone in the field" loading="lazy">
+      </div>
+      <div class="inset phone" style="height:62%; aspect-ratio:197/287; right:-4%; bottom:-6%">
+        <img src="assets/panels/cuts/phone.webp?v=23" alt="Phone screen playing music with Fuji as the cover art" loading="lazy">
+      </div>
+    </div>
+    <div id="phone-pane" class="phone-pane" tabindex="0" role="group" aria-label="Music player. Swipe the phone or use the arrow keys to change song.">
+      <div class="phone-art" data-corners="31.7,5.3 84.1,10.9 68.6,94.1 16.7,89.6">
+        <img src="assets/panels/phone/phone.webp?v=24" alt="">
+        <div class="screen">
+          <span class="notch" aria-hidden="true"></span>
+          <img class="cover" alt="">
+          <p class="song-title"></p>
+          <p class="song-sub">Liang Wei · SUNO AI song</p>
+          <div class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
+          <div class="controls">
+            <button class="prev" aria-label="Previous song">⏮</button>
+            <button class="play" aria-label="Play">▶</button>
+            <button class="next" aria-label="Next song">⏭</button>
+          </div>
+        </div>
+        <img class="thumb" src="assets/panels/phone/thumb.webp?v=25" alt="">
+      </div>
+      <p class="swipe-hint" aria-hidden="true">← swipe →</p>
+      <audio preload="none"></audio>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s3" style="height:300vh">
+  <div class="stage">
+    <div class="wrap">
+      <span class="tag">03</span>
+      <div class="frame">
+        <img class="layer bg" src="assets/panels/p03/bg.webp?v=23" alt="" loading="lazy">
+        <img class="layer fg" src="assets/panels/p03/fg.webp?v=23" alt="The boy in profile, gazing into the distance" loading="lazy">
+      </div>
+      <div class="inset face" style="height:78%; aspect-ratio:329/435; left:-5%; top:6%">
+        <img src="assets/panels/cuts/face.webp?v=23" alt="Close-up of his face, Fuji reflected in his glasses" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s4" style="height:520vh">
+  <div class="stage">
+    <div class="wrap">
+      <span class="tag">04</span>
+      <div class="frame">
+        <div class="pano">
+          <img class="layer" src="assets/panels/p04/bg.webp?v=23" alt="A park with trees and buildings, a woman jogging past" loading="lazy">
+          <img class="layer couple" src="assets/panels/p04/couple.webp?v=23" alt="A couple relaxing on the grass, chatting" loading="lazy">
+          <img class="layer dog" src="assets/panels/p04/dog.webp?v=23" alt="A happy dog running" loading="lazy">
+          <div class="bubble dots" style="left:28%; top:32.5%">…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s5" style="height:360vh">
+  <div class="stage">
+    <div class="wrap">
+      <span class="tag">05</span>
+      <div class="frame">
+        <img class="layer bg" src="assets/panels/p05/bg.webp?v=23" alt="" loading="lazy">
+        <img class="layer fg" src="assets/panels/p05/fg.webp?v=23" alt="His backpack in the grass, glasses resting on top" loading="lazy">
+      </div>
+      <div class="inset sleepy with-bubble" style="height:90%; aspect-ratio:314/438; right:-4%; top:5%">
+        <img src="assets/panels/cuts/sleepy.webp?v=23" alt="He lies back with eyes closed" loading="lazy">
+        <div class="bubble vertical" style="left:-30%; top:4%">眠くなってきた</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s6" style="height:300vh">
+  <div class="stage">
+    <div class="wrap">
+      <span class="tag">06</span>
+      <div class="frame">
+        <img class="layer bg" src="assets/panels/p06/bg.webp?v=23" alt="" loading="lazy">
+        <img class="layer bag" src="assets/panels/p06/bag.webp?v=23" alt="His backpack in the grass, glasses resting on top" loading="lazy">
+        <img class="layer fg" src="assets/panels/p06/fg.webp?v=23" alt="He sits back in the grass, Mount Fuji in the distance, backpack beside him" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s7" style="height:260vh">
+  <div class="stage">
+    <div class="wrap">
+      <span class="tag">07</span>
+      <div class="frame">
+        <img class="layer bg" src="assets/panels/p07/bg.webp?v=23" alt="" loading="lazy">
+        <img class="layer fg" src="assets/panels/p07/fg.webp?v=23" alt="His hand sets the phone face down in the grass" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s8" style="height:380vh">
+  <div class="stage">
+    <div class="wrap">
+      <span class="tag">08</span>
+      <div class="frame">
+        <img class="layer bg" src="assets/panels/p08/bg.webp?v=23" alt="" loading="lazy">
+        <img class="layer fg" src="assets/panels/p08/fg.webp?v=23" alt="He lies in the tall grass, hands behind his head, eyes closed, backpack beside him" loading="lazy">
+      </div>
+      <div class="inset eyes" style="height:84%; aspect-ratio:326/424; left:-3%; top:8%">
+        <img src="assets/panels/cuts/eyesclosed.webp?v=23" alt="His eyes close" loading="lazy">
+      </div>
+    </div>
+    <div class="night"></div>
+    <div class="tbc" aria-hidden="true"><span>To Be Continued</span><b>⟶</b></div>
+    <p class="sr-only">To be continued</p>
+  </div>
+</section>
+
+<section class="scene" id="s9" style="height:380vh">
+  <div class="stage">
+    <div class="wrap">
+      <span class="tag">09</span>
+      <div class="frame">
+        <img class="layer sky" src="assets/panels/p09/bg.webp?v=25" alt="Clouds drifting across the sky" loading="lazy">
+        <div class="clouds">
+          <button class="cloud" data-open="dlg-about"><img src="assets/panels/p09/cloud-about.webp?v=25" alt="" loading="lazy"><span>About me</span></button>
+          <button class="cloud" data-open="dlg-mv"><img src="assets/panels/p09/cloud-mv.webp?v=25" alt="" loading="lazy"><span>Music video</span></button>
+          <button class="cloud" data-open="dlg-resume"><img src="assets/panels/p09/cloud-resume.webp?v=25" alt="" loading="lazy"><span>Résumé</span></button>
+          <button class="cloud" data-open="dlg-contact"><img src="assets/panels/p09/cloud-contact.webp?v=25" alt="" loading="lazy"><span>Contact</span></button>
+        </div>
+      </div>
+      <p class="cloud-caption">おやすみ · tap a cloud</p>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlg-about" class="bubble-dialog" data-lenis-prevent aria-labelledby="dlg-about-h">
+  <button class="close" aria-label="Close">✕</button>
+  <h2 id="dlg-about-h">About me</h2>
+  <div class="body">
+    <p>Hi, I'm Liang Wei. I make things, love songs, and take naps — this comic is me.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-mv" class="bubble-dialog" data-lenis-prevent aria-labelledby="dlg-mv-h">
+  <button class="close" aria-label="Close">✕</button>
+  <h2 id="dlg-mv-h">Music video</h2>
+  <div class="body">
+    <video controls playsinline preload="none" data-poster="assets/media/mv-poster.webp?v=28" data-src="assets/media/mv.mp4?v=27"></video>
+  </div>
+</dialog>
+
+<dialog id="dlg-resume" class="bubble-dialog" data-lenis-prevent aria-labelledby="dlg-resume-h">
+  <button class="close" aria-label="Close">✕</button>
+  <h2 id="dlg-resume-h">Résumé</h2>
+  <div class="body">
+    <iframe title="Résumé" data-src="assets/media/resume.pdf?v=28"></iframe>
+    <div class="pdf-actions">
+      <a href="assets/media/resume.pdf?v=28" download="Liang-Wei-Resume.pdf">Download PDF</a>
+      <a href="assets/media/resume.pdf?v=28" target="_blank" rel="noopener">Open in new tab</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-contact" class="bubble-dialog" data-lenis-prevent aria-labelledby="dlg-contact-h">
+  <button class="close" aria-label="Close">✕</button>
+  <h2 id="dlg-contact-h">Contact</h2>
+  <div class="body">
+    <ul>
+      <li>Email — <a href="mailto:liangwei261@gmail.com">liangwei261@gmail.com</a></li>
+      <li>LinkedIn — <a href="https://www.linkedin.com/in/liang-wei-lai-4b2444116/" target="_blank" rel="noopener">linkedin.com/in/liang-wei-lai</a></li>
+    </ul>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=26"></script>
+</body>
+</html>

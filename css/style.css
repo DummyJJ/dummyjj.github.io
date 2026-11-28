@@ -1,0 +1,156 @@
+:root {
+  --paper: #f2efe8;
+  --ink: #111;
+  --accent: #c8102e;
+  --frame-w: min(92vw, calc(78vh * 16 / 9)); /* 16:9 comic frame that fits the viewport */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Shippori Mincho", serif;
+  overflow-x: clip; /* clip, not hidden: hidden would break position: sticky */
+}
+/* paper halftone texture over the whole page */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background-image: radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.2px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- scene scaffolding ----------
+   .scene is tall (its height = scroll length); .stage sticks to the viewport while
+   the scene scrolls past, and the scene's timeline scrubs with that scroll. */
+.scene { position: relative; }
+.stage {
+  position: sticky; top: 0;
+  height: 100vh; width: 100%;
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.wrap { position: relative; width: var(--frame-w); aspect-ratio: 16 / 9; }
+.frame {
+  position: absolute; inset: 0; overflow: hidden;
+  background: #fff;
+  outline: 3px solid var(--ink);
+  will-change: clip-path;
+}
+/* light dot grain on panels: brings back some of the screentone the upscaler smoothed out */
+.frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(0,0,0,.18) .7px, transparent 1px);
+  background-size: 3px 3px; mix-blend-mode: multiply; opacity: .35;
+}
+.layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; will-change: transform;
+}
+.tag { /* panel number above the frame */
+  position: absolute; top: -2.2em; left: 0;
+  font: 600 12px/1 system-ui, sans-serif; letter-spacing: .25em;
+}
+
+/* ---------- inset close-ups that slide over the frame ---------- */
+.inset {
+  position: absolute; background: #fff;
+  outline: 3px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  overflow: hidden; will-change: transform, opacity;
+}
+.inset img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.inset.with-bubble { overflow: visible; }
+
+/* ---------- speech bubbles ---------- */
+.bubble {
+  position: absolute; background: #fff; border: 3px solid var(--ink);
+  font-weight: 800; color: var(--ink); line-height: 1;
+  display: grid; place-items: center;
+}
+.bubble::after { /* tail */
+  content: ""; position: absolute; aspect-ratio: 1;
+  background: #fff; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+}
+.bubble.vertical {
+  writing-mode: vertical-rl; border-radius: 50%;
+  font-size: clamp(14px, 1.9vw, 30px); letter-spacing: .12em;
+  padding: 1.4em .8em;
+}
+.bubble.vertical::after { right: -6%; top: 42%; width: 22%; transform: rotate(-45deg); }
+.bubble.dots {
+  border-radius: 50%; font-size: clamp(12px, 1.6vw, 26px);
+  padding: .35em .7em; letter-spacing: .1em;
+}
+.bubble.dots::after { left: 26%; bottom: -14%; width: 18%; transform: rotate(45deg); }
+
+/* ---------- 01 hero ---------- */
+.title { position: absolute; left: 4%; top: 7%; z-index: 3; }
+.title h1 {
+  font-family: "Anton", sans-serif; font-weight: 400;
+  font-size: clamp(48px, 11vw, 190px); line-height: .85; letter-spacing: .02em;
+}
+.title p { font-size: clamp(13px, 1.4vw, 22px); margin-top: .6em; font-weight: 800; }
+.title .jp { font-size: clamp(11px, 1.1vw, 18px); margin-top: .35em; letter-spacing: .3em; }
+/* 「ゴゴゴゴ」 sound-effect lettering (JoJo nod, style only) */
+.menacing {
+  position: absolute; z-index: 3; pointer-events: none;
+  font: 800 clamp(22px, 3.4vw, 58px)/1 "Shippori Mincho", serif; color: var(--ink);
+  text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff;
+  transform: skew(-10deg) rotate(-8deg);
+  animation: menace 1.4s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes menace {
+  0%, 100% { transform: skew(-10deg) rotate(-8deg) scale(1); }
+  50%      { transform: skew(-10deg) rotate(-8deg) scale(1.12) translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) { .menacing { animation: none; } }
+.hint {
+  position: absolute; left: 50%; bottom: 1.5vh; transform: translateX(-50%);
+  font: 600 12px/1 system-ui, sans-serif; letter-spacing: .3em; text-transform: uppercase;
+}
+.hint::after { /* line that grows down, then retracts downward */
+  content: ""; display: block; width: 1px; height: 3vh; background: var(--ink);
+  margin: 10px auto 0; animation: drip 1.6s ease-in-out infinite;
+}
+@keyframes drip {
+  0%    { transform: scaleY(0); transform-origin: top; }
+  50%   { transform: scaleY(1); transform-origin: top; }
+  50.1% { transform: scaleY(1); transform-origin: bottom; }
+  100%  { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ---------- 04 park: landscape shown at 1.5x so a camera can pan across it ---------- */
+.pano { position: absolute; left: 0; top: 0; width: 150%; aspect-ratio: 2880 / 1608; will-change: transform; }
+
+/* ---------- 08 "To Be Continued ⟶" (JoJo nod; own design) ---------- */
+.tbc {
+  position: absolute; left: 4vw; bottom: 9vh; z-index: 5;
+  display: flex; align-items: center; gap: .4em;
+  padding: .45em 2.4em .45em 1em;
+  background: #efe3c4; color: #2a1d0e;
+  font: 400 clamp(18px, 2.6vw, 40px)/1 "Anton", sans-serif; letter-spacing: .04em;
+  transform: skew(-12deg);
+  clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%);
+  filter: drop-shadow(0 0 0 #2a1d0e);
+  box-shadow: inset 0 0 0 4px #2a1d0e;
+  visibility: hidden; /* shown by the s8 timeline */
+}
+.tbc b { font-weight: 400; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 08 night overlay ---------- */
+.night { position: absolute; inset: 0; background: #0b0b0d; opacity: 0; pointer-events: none; }
+
+.progress {
+  position: fixed; left: 0; top: 0; z-index: 60;
+  height: 3px; width: 100%; background: var(--accent);
+  transform-origin: left; transform: scaleX(0);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  :root { --frame-w: 94vw; }
+  .inset { box-shadow: 6px 6px 0 var(--ink); }
+}
