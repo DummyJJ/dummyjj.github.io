@@ -27,8 +27,8 @@
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: var(--fx, .4%) var(--fy, -4%); } }
 
 /* box, label spot (% of the box) and float per cloud — boxes from `tools/build.py p09` */
-.cloud[data-open="dlg-about"]   { --x: 0%;     --y: 21.57%; --w: 49.58%; --lx: 30%; --ly: 58%; --t: 6s;   --fy: -2.6%; }
-.cloud[data-open="dlg-mv"]      { --x: 11.61%; --y: 0%;     --w: 49.17%; --lx: 48%; --ly: 36%; --t: 7s;   --fy: 3%; --fx: -.6%; --d: -2s; }
+.cloud[data-open="dlg-about"]   { --x: 0%;     --y: 21.57%; --w: 49.58%; --lx: 42%; --ly: 58%; --t: 6s;   --fy: -2.6%; }
+.cloud[data-open="dlg-mv"]      { --x: 11.61%; --y: 0%;     --w: 49.17%; --lx: 48%; --ly: 52%; --t: 7s;   --fy: 3%; --fx: -.6%; --d: -2s; }
 .cloud[data-open="dlg-resume"]  { --x: 55.68%; --y: 5.46%;  --w: 44.32%; --lx: 57%; --ly: 61%; --t: 6.5s; --fy: -1.8%; --fx: -.4%; --d: -4s; }
 .cloud[data-open="dlg-contact"] { --x: 21.77%; --y: 89.63%; --w: 36.98%; --lx: 56%; --ly: -70%; --t: 5s;   --fy: -10%; --d: -1s; }
 
@@ -76,3 +76,6 @@ html.modal-open { overflow: hidden; }
 .pdf-actions a:first-child { background: var(--ink); color: #fff; }
 .no-pdf iframe { display: none; }
 .no-pdf .pdf-actions a { font-size: 1.2em; padding: .9em 1.4em; }
+
+/* s9 zooms the sky + clouds; anchor at the top so the top cloud's label stays inside the frame */
+#s9 .sky, #s9 .clouds { transform-origin: 50% 0; }

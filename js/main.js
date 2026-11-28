@@ -7,14 +7,18 @@
 
 import { initPlayer } from "./player.js";
 import { initOverlays } from "./overlay.js";
+import { gaps, snapTarget } from "./snap.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const touch = matchMedia("(pointer: coarse)").matches || location.search.includes("touch"); // ?touch: test on desktop
+ScrollTrigger.config({ ignoreMobileResize: true }); // Safari's toolbar showing/hiding isn't a resize
 
-// Smooth scrolling. Add ?nosmooth to the URL to turn it off (handy for debugging).
+// Smooth scrolling (desktop: touch scrolling is native, and Lenis would fight the phone snap).
+// Add ?nosmooth to the URL to turn it off (handy for debugging).
 let lenis = null;
-if (!reduceMotion && !location.search.includes("nosmooth") && window.Lenis) {
+if (!touch && !reduceMotion && !location.search.includes("nosmooth") && window.Lenis) {
   lenis = new Lenis({ lerp: 0.09 });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -161,5 +165,22 @@ initOverlays({
 // music never follows the visitor out of p02, and never resumes on its own
 ScrollTrigger.create({ trigger: "#s2", start: "top top", end: "bottom bottom",
   onLeave: () => player.pause(), onLeaveBack: () => player.pause() });
+
+// phones: stopping between two scenes eases to the nearer one (never mid-animation; js/snap.js)
+if (touch) {
+  const scenes = [...document.querySelectorAll(".scene")];
+  ScrollTrigger.create({
+    start: 0, end: "max",
+    snap: {
+      snapTo: value => {
+        const max = ScrollTrigger.maxScroll(window);
+        const stage = scenes[0].querySelector(".stage").offsetHeight;
+        const g = gaps(scenes.map(el => [el.offsetTop, el.offsetHeight]), stage);
+        return snapTarget(value * max, g) / max;
+      },
+      duration: { min: .25, max: .6 }, delay: .12, ease: "power2.inOut",
+    },
+  });
+}
 
 addEventListener("load", () => ScrollTrigger.refresh());

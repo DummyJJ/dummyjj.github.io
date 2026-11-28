@@ -1,12 +1,12 @@
 /* ---------- p02 phone player pane ---------- */
 .phone-pane {
   position: absolute; z-index: 4; top: 0; bottom: 0; right: 5vw; margin-block: auto;
-  height: min(86vh, 120vw); aspect-ratio: 3 / 4;
+  height: min(86vh, 120vw); height: min(86svh, 120vw); aspect-ratio: 3 / 4;
   visibility: hidden; /* shown by the s2 timeline */
   outline: none;
 }
 @media (max-aspect-ratio: 1/1) {
-  .phone-pane { left: 0; right: 0; margin-inline: auto; height: min(78vh, 125vw); }
+  .phone-pane { left: 0; right: 0; margin-inline: auto; height: min(78vh, 125vw); height: min(78svh, 125vw); }
 }
 .phone-pane:focus-visible .phone-art { outline: 3px dashed var(--ink); outline-offset: 6px; }
 .phone-art {

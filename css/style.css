@@ -2,7 +2,7 @@
   --paper: #f2efe8;
   --ink: #111;
   --accent: #c8102e;
-  --frame-w: min(92vw, calc(78vh * 16 / 9)); /* 16:9 comic frame that fits the viewport */
+  --frame-w: min(92vw, calc(78svh * 16 / 9)); /* 16:9 frame that fits the screen; svh = Safari's toolbar can't make it jump */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html.lenis, html.lenis body { height: auto; }
@@ -25,10 +25,18 @@ body::before {
 /* ---------- scene scaffolding ----------
    .scene is tall (its height = scroll length); .stage sticks to the viewport while
    the scene scrolls past, and the scene's timeline scrubs with that scroll. */
-.scene { position: relative; }
+.scene {   /* --len = scroll length in screen heights x100 (set per scene in index.html) */
+  position: relative;
+  height: calc(var(--len) * 1vh);
+  height: calc(var(--len) * 1svh);
+}
+/* phones / portrait: half the animation scroll (the 100svh the stage itself takes stays) */
+@media (pointer: coarse), (max-aspect-ratio: 1/1) {
+  .scene { height: calc(100svh + (var(--len) - 100) * .5svh); }
+}
 .stage {
   position: sticky; top: 0;
-  height: 100vh; width: 100%;
+  height: 100vh; height: 100svh; width: 100%;
   display: grid; place-items: center;
   overflow: hidden;
 }
