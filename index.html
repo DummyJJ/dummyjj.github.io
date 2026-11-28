@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=30">
+<link rel="stylesheet" href="css/style.css?v=34">
 <link rel="stylesheet" href="css/player.css?v=30">
-<link rel="stylesheet" href="css/overlay.css?v=29">
+<link rel="stylesheet" href="css/overlay.css?v=35">
 </head>
 <body>
 <div class="progress"></div>
@@ -168,12 +168,14 @@
       <span class="tag">09</span>
       <div class="frame">
         <img class="layer sky" src="assets/panels/p09/bg.webp?v=25" alt="Clouds drifting across the sky" loading="lazy">
-        <div class="clouds">
-          <button class="cloud" data-open="dlg-about"><img src="assets/panels/p09/cloud-about.webp?v=25" alt="" loading="lazy"><span>About me</span></button>
-          <button class="cloud" data-open="dlg-mv"><img src="assets/panels/p09/cloud-mv.webp?v=25" alt="" loading="lazy"><span>Music video</span></button>
-          <button class="cloud" data-open="dlg-resume"><img src="assets/panels/p09/cloud-resume.webp?v=25" alt="" loading="lazy"><span>Résumé</span></button>
-          <button class="cloud" data-open="dlg-contact"><img src="assets/panels/p09/cloud-contact.webp?v=25" alt="" loading="lazy"><span>Contact</span></button>
-        </div>
+      </div>
+      <div class="cloud-layer">
+      <div class="clouds">
+        <button class="cloud" data-open="dlg-about"><img src="assets/panels/p09/cloud-about.webp?v=25" alt="" loading="lazy"><span>About me</span></button>
+        <button class="cloud" data-open="dlg-mv"><img src="assets/panels/p09/cloud-mv.webp?v=25" alt="" loading="lazy"><span>Music video</span></button>
+        <button class="cloud" data-open="dlg-resume"><img src="assets/panels/p09/cloud-resume.webp?v=25" alt="" loading="lazy"><span>Résumé</span></button>
+        <button class="cloud" data-open="dlg-contact"><img src="assets/panels/p09/cloud-contact.webp?v=25" alt="" loading="lazy"><span>Contact</span></button>
+      </div>
       </div>
       <p class="cloud-caption">おやすみ · tap a cloud</p>
     </div>
@@ -222,6 +224,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=30"></script>
+<script type="module" src="js/main.js?v=35"></script>
 </body>
 </html>

@@ -158,7 +158,29 @@ body::before {
   transform-origin: left; transform: scaleX(0);
 }
 
+/* ---------- portrait: full-screen panels with a camera pan ----------
+   The wrap becomes the whole screen (the comic "page"); the 16:9 picture (.frame) keeps its
+   shape at full screen height and slides sideways. --fx = the panel x (0..100) centred on
+   screen, tweened per scene in js/main.js; clamp() stops the edges from coming into view.
+   Insets, bubbles on insets, the title and the p09 clouds sit on the screen, not the picture. */
 @media (max-aspect-ratio: 1/1) {
-  :root { --frame-w: 94vw; }
-  .inset { box-shadow: 6px 6px 0 var(--ink); }
+  .wrap { width: 100vw; height: 100svh; aspect-ratio: auto; }
+  .frame {
+    right: auto; bottom: auto; height: 100%; width: calc(100svh * 16 / 9);
+    left: clamp(calc(100vw - 100svh * 16 / 9), calc(50vw - var(--fx, 50) * 100svh * 16 / 900), 0px);
+    outline: 0;
+  }
+  .tag { display: none; }
+  .inset { height: auto !important; width: 60vw; box-shadow: 6px 6px 0 var(--ink); }
+  .title { top: 6%; }
+  .title h1 { font-size: 19vw; }
+  .title p { font-size: 3.6vw; }
+  /* close-ups that would cover the face the camera is on: move them down */
+  #s3 .face { top: auto !important; bottom: 5%; }
+  #s8 .eyes { top: auto !important; bottom: 24%; }
+  /* 「ゴゴゴゴ」 around Fuji, below the title */
+  #s1 .menacing:nth-of-type(1) { left: 58% !important; top: 30% !important; }
+  #s1 .menacing:nth-of-type(2) { left: 74% !important; top: 37% !important; }
+  #s1 .menacing:nth-of-type(3) { left: 63% !important; top: 44% !important; }
+  #s1 .menacing:nth-of-type(4) { left: 82% !important; top: 27% !important; }
 }

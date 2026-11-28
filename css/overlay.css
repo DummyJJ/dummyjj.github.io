@@ -3,6 +3,7 @@
    were (box = left/top/width in % of the frame, printed by the build). Each floats on its own.
    Only the label + a hotspot around it take clicks: the cloud boxes overlap, so the whole
    transparent box can't be the target. */
+.cloud-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .clouds { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
 .cloud {
   position: absolute; left: var(--x); top: var(--y); width: var(--w);
@@ -38,6 +39,17 @@
   visibility: hidden;
 }
 @media (prefers-reduced-motion: reduce) { .cloud { animation: none; } }
+
+/* portrait: the sky pans behind, and the four clouds are laid out down the screen
+   (the sky has its clouds painted out, so they can sit anywhere) */
+@media (max-aspect-ratio: 1/1) {
+  .cloud[data-open="dlg-mv"]      { --x: 18%;  --y: 4%;  --w: 86%; }
+  .cloud[data-open="dlg-about"]   { --x: -10%; --y: 17%; --w: 88%; }
+  .cloud[data-open="dlg-resume"]  { --x: 34%;  --y: 42%; --w: 72%; }
+  .cloud[data-open="dlg-contact"] { --x: 2%;   --y: 84%; --w: 76%; }
+  .cloud span { font-size: 15px; }
+  .cloud-caption { top: auto; bottom: 2.5%; }
+}
 
 /* ---------- speech-bubble dialogs ---------- */
 html.modal-open { overflow: hidden; }

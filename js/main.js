@@ -50,6 +50,23 @@ const slideIn = (tl, el, at, { endRotate = 0, ...from }) =>
   tl.fromTo(el, { autoAlpha: 0, ...from },
     { autoAlpha: 1, xPercent: 0, yPercent: 0, rotate: endRotate, duration: .2, ease: "back.out(1.4)" }, at);
 
+// portrait camera: slide the 16:9 picture so panel x `fx` (0..100) is centred on screen.
+// track = [[at, fx, duration], ...]; the first entry is where the camera starts.
+const portrait = matchMedia("(max-aspect-ratio: 1/1)").matches;
+function pan(tl, frame, track) {
+  if (!portrait) return;
+  const [[at0, fx0], ...rest] = track;
+  gsap.set(frame, { "--fx": fx0 });   // a set at time 0 of a scrubbed timeline wouldn't render at the very top
+  if (!rest.length) return;
+  let prev = fx0;
+  for (const [at, fx, duration] of rest) {
+    tl.fromTo(frame, { "--fx": prev }, { "--fx": fx, duration, ease: "power1.inOut", immediateRender: false }, at);
+    prev = fx;
+  }
+}
+// reflow to the other layout when the phone turns
+matchMedia("(max-aspect-ratio: 1/1)").addEventListener("change", () => location.reload());
+
 const popBubble = (tl, el, at, duration = .08) =>
   tl.fromTo(el, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration, ease: "back.out(2)" }, at);
 
@@ -64,15 +81,16 @@ scene("s1", (tl, q) => {
     .to(q(".hint"), { autoAlpha: 0, duration: .08 }, 0)
     .fromTo(q(".bg"), { scale: 1.02, transformOrigin: origin }, { scale: 1.7, duration: .9 }, .08)
     .fromTo(q(".fg"), { scale: 1.02, transformOrigin: origin }, { scale: 2.4, duration: .9 }, .08);
+  pan(tl, q(".frame"), [[0, 75], [.08, 22, .8]]);          // Fuji -> the tiny figure
 });
 
 // 02 — slow push-in, small phone close-up, then the frame splits: the boy slides left and
 // a big interactive phone player takes the right side. The scene holds while visitors swipe
 // songs, then the phone leaves and the story continues. Portrait screens: the phone takes
 // the centre and the panel dims behind it instead of a strict half split.
-const portrait = matchMedia("(max-aspect-ratio: 1/1)").matches;
 scene("s2", (tl, q) => {
   wipe(tl, q(".frame"));
+  pan(tl, q(".frame"), [[0, 70], [.02, 55, .28]]);         // the boy -> his phone
   tl.fromTo(q(".bg"), { scale: 1.08 }, { scale: 1.02, duration: .3 }, 0)
     .fromTo(q(".fg"), { scale: 1.08, xPercent: 1 }, { scale: 1.02, xPercent: -.4, duration: .3 }, 0);
   slideIn(tl, q(".phone"), .1, { xPercent: 60, rotate: 12, endRotate: 4 }); // in by .30
@@ -91,6 +109,7 @@ scene("s3", (tl, q) => {
   wipe(tl, q(".frame"), "inset(0 0 100% 0)");
   tl.fromTo(q(".bg"), { scale: 1.12, xPercent: 1.5 }, { scale: 1.02, xPercent: 0 }, 0)
     .fromTo(q(".fg"), { scale: 1.04, xPercent: 1.2 }, { scale: 1.02, xPercent: 0 }, 0);
+  pan(tl, q(".frame"), [[0, 50], [.05, 82, .4]]);          // trees -> his face
   slideIn(tl, q(".face"), .45, { xPercent: -60, rotate: -10, endRotate: -3 });
 });
 
@@ -106,6 +125,7 @@ scene("s4", (tl, q) => {
     .fromTo(q(".dog"), { xPercent: 18, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: .32, ease: "power2.out" }, .58)
     .fromTo(q(".couple"), { xPercent: .3 }, { xPercent: -.3, duration: .9 }, .05); // ~17px drift
   popBubble(tl, q(".bubble"), .4, .06);
+  pan(tl, q(".frame"), [[0, 55], [.08, 30, .32], [.56, 48, .35]]); // runner -> couple -> dog
 });
 
 // 05 — backpack close-up, then he gets sleepy
@@ -113,6 +133,7 @@ scene("s5", (tl, q) => {
   wipe(tl, q(".frame"));
   tl.fromTo(q(".bg"), { scale: 1.06 }, { scale: 1.02 }, 0)
     .fromTo(q(".fg"), { scale: 1.0 }, { scale: 1.05 }, 0);
+  pan(tl, q(".frame"), [[0, 54], [0, 44, .9]]);            // along the backpack
   slideIn(tl, q(".sleepy"), .4, { xPercent: 50, rotate: 8, endRotate: 2 });
   popBubble(tl, q(".bubble"), .6, .1);
 });
@@ -123,6 +144,7 @@ scene("s6", (tl, q) => {
   tl.fromTo(q(".bg"), { scale: 1.1, xPercent: 1 }, { scale: 1.03, xPercent: -.5 }, 0)
     .fromTo(q(".bag"), { scale: 1.09, xPercent: 1.4 }, { scale: 1.03, xPercent: -.15 }, 0)
     .fromTo(q(".fg"), { scale: 1.08, xPercent: 1.8 }, { scale: 1.03, xPercent: .2 }, 0);
+  pan(tl, q(".frame"), [[0, 30], [.1, 72, .6]]);           // Fuji -> the boy
 });
 
 // 07 — hand sets the phone down
@@ -130,6 +152,7 @@ scene("s7", (tl, q) => {
   wipe(tl, q(".frame"), "inset(0 0 0 100%)");
   tl.fromTo(q(".bg"), { scale: 1.05 }, { scale: 1.02 }, 0)
     .fromTo(q(".fg"), { yPercent: -1.2, scale: 1.04 }, { yPercent: 0, scale: 1.02, duration: .6, ease: "power2.out" }, .1);
+  pan(tl, q(".frame"), [[0, 44], [0, 56, .8]]);            // the hand and phone
 });
 
 // 08 — lying down: zoom anchored on his face and eyes-closed close-up, then the panel
@@ -138,7 +161,9 @@ scene("s8", (tl, q) => {
   wipe(tl, q(".frame"), "inset(50% 0 50% 0)");
   const origin = "65% 8%"; // his face; bg uses the same origin so the layers stay aligned
   tl.fromTo(q(".bg"), { scale: 1.09, transformOrigin: origin }, { scale: 1.02, duration: .7 }, 0)
-    .fromTo(q(".fg"), { scale: 1.1, transformOrigin: origin }, { scale: 1.02, duration: .7 }, 0)
+    .fromTo(q(".fg"), { scale: 1.1, transformOrigin: origin }, { scale: 1.02, duration: .7 }, 0);
+  pan(tl, q(".frame"), [[0, 34], [.02, 70, .5]]);          // his legs -> his face
+  tl
     .fromTo(q(".eyes"), { autoAlpha: 0, scale: .85, rotate: -6 },
       { autoAlpha: 1, scale: 1, rotate: -2, duration: .2, ease: "power2.out" }, .45)
     .fromTo([q(".frame"), q(".eyes")], { filter: "sepia(0) contrast(1)" },
@@ -150,8 +175,11 @@ scene("s8", (tl, q) => {
 
 // 09 — sky drifts with its clouds; labels pop onto four of them (About me, Music video, Résumé, Contact)
 scene("s9", (tl, q) => {
-  wipe(tl, q(".frame"), "inset(0 0 100% 0)");
-  tl.fromTo([q(".sky"), q(".clouds")], { scale: 1.18, xPercent: -5 }, { scale: 1.08, xPercent: 5 }, 0)
+  wipe(tl, [q(".frame"), q(".cloud-layer")], "inset(0 0 100% 0)");
+  // desktop: the clouds ride the sky's drift; portrait: the sky pans behind clouds laid out on screen
+  tl.fromTo(portrait ? q(".sky") : [q(".sky"), q(".clouds")], { scale: 1.18, xPercent: -5 }, { scale: 1.08, xPercent: 5 }, 0);
+  pan(tl, q(".frame"), [[0, 45], [0, 62, 1]]);
+  tl
     .fromTo("#s9 .cloud span", { autoAlpha: 0, scale: .4 },
       { autoAlpha: 1, scale: 1, duration: .1, stagger: .04, ease: "back.out(2)" }, .3)
     .fromTo(q(".cloud-caption"), { autoAlpha: 0 }, { autoAlpha: 1, duration: .1 }, .55);
