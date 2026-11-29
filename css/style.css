@@ -38,7 +38,9 @@ body::before {
 }
 .stage {
   position: sticky; top: 0;
-  height: 100vh; height: 100svh; width: 100%;
+  /* fill what's visible right now (dvh): Safari grows the screen when its toolbar shrinks; scene
+     heights stay svh so scroll positions don't shift */
+  height: 100vh; height: 100svh; height: 100dvh; width: 100%;
   display: grid; place-items: center;
   overflow: hidden;
 }
@@ -166,10 +168,14 @@ body::before {
    screen, tweened per scene in js/main.js; clamp() stops the edges from coming into view.
    Insets, bubbles on insets, the title and the p09 clouds sit on the screen, not the picture. */
 @media (max-aspect-ratio: 1/1) {
-  .wrap { width: 100vw; height: 100svh; aspect-ratio: auto; }
+  .wrap { width: 100vw; height: 100%; aspect-ratio: auto; }
   .frame {
-    right: auto; bottom: auto; height: 100%; width: calc(100svh * 16 / 9);
+    /* the picture is sized to the largest screen height (lvh) so it never resizes when Safari's
+       toolbar shows/hides; with the toolbar up, only its bottom edge is covered */
+    right: auto; bottom: auto; height: 100svh; height: 100lvh;
+    width: calc(100svh * 16 / 9); width: calc(100lvh * 16 / 9);
     left: clamp(calc(100vw - 100svh * 16 / 9), calc(50vw - var(--fx, 50) * 100svh * 16 / 900), 0px);
+    left: clamp(calc(100vw - 100lvh * 16 / 9), calc(50vw - var(--fx, 50) * 100lvh * 16 / 900), 0px);
     outline: 0;
   }
   .tag { display: none; }

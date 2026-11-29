@@ -96,6 +96,7 @@
   .sframe { outline: 0; }
   /* the strip keeps its 16:9 shape (same layout as desktop) and pans: --fx = world x on screen centre */
   .world { width: calc(100svh * 16 / 9); left: calc(50vw - var(--fx, 57) * 100svh * 16 / 900); }
+  .world { width: calc(100lvh * 16 / 9); left: calc(50vw - var(--fx, 57) * 100lvh * 16 / 900); }
   .dodo { top: 12%; }
   .stand-name { left: 4%; bottom: 4%; }
   .face .art { height: 70%; max-width: none; }
