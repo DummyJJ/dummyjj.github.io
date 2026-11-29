@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=34">
+<link rel="stylesheet" href="css/style.css?v=37">
 <link rel="stylesheet" href="css/player.css?v=30">
-<link rel="stylesheet" href="css/overlay.css?v=35">
+<link rel="stylesheet" href="css/overlay.css?v=45">
+<link rel="stylesheet" href="css/stand.css?v=16">
 </head>
 <body>
 <div class="progress"></div>
@@ -25,7 +26,7 @@
       </div>
       <div class="title">
         <h1>LIANG WEI</h1>
-        <p>makes things · loves songs · takes naps</p>
+        <p>makes things · loves arts · takes naps</p>
         <p class="jp">ひるね</p>
       </div>
       <span class="menacing" aria-hidden="true" style="left:71%; top:6%; --d:0s">ゴゴ</span>
@@ -171,28 +172,71 @@
       </div>
       <div class="cloud-layer">
       <div class="clouds">
-        <button class="cloud" data-open="dlg-about"><img src="assets/panels/p09/cloud-about.webp?v=25" alt="" loading="lazy"><span>About me</span></button>
-        <button class="cloud" data-open="dlg-mv"><img src="assets/panels/p09/cloud-mv.webp?v=25" alt="" loading="lazy"><span>Music video</span></button>
+        <button class="cloud" data-open="dlg-about"><img src="assets/panels/p09/cloud-about.webp?v=25" alt="" loading="lazy"><span>About Me</span></button>
+        <button class="cloud" data-open="dlg-mv"><img src="assets/panels/p09/cloud-mv.webp?v=25" alt="" loading="lazy"><span>Music Video</span></button>
         <button class="cloud" data-open="dlg-resume"><img src="assets/panels/p09/cloud-resume.webp?v=25" alt="" loading="lazy"><span>Résumé</span></button>
         <button class="cloud" data-open="dlg-contact"><img src="assets/panels/p09/cloud-contact.webp?v=25" alt="" loading="lazy"><span>Contact</span></button>
       </div>
       </div>
+      <div class="dawn" aria-hidden="true"></div>
       <p class="cloud-caption">おやすみ · tap a cloud</p>
+      <p class="egg-hint" aria-hidden="true">…ゴゴゴ <small>↓</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="stand" style="--len:560">
+  <div class="stage">
+    <div class="wrap">
+      <div class="sframe">
+        <div class="world">
+          <img class="w-sky" src="assets/panels/p09/bg.webp?v=25" alt="" loading="lazy">
+          <div class="w-ground"><img src="assets/panels/stand/sleep.webp?v=1" alt="He sleeps on in the grass. 「だる…」" loading="lazy"></div>
+          <div class="stand-shadow" aria-hidden="true"></div>
+          <img class="w-stand" src="assets/panels/stand/body.webp?v=3" alt="His Stand, Shadow Runner, standing over him" loading="lazy">
+        </div>
+        <div class="speed" aria-hidden="true"></div>
+        <div class="dodo" aria-hidden="true"><span>ド</span><span>ド</span><span>ド</span></div>
+        <p class="stand-name" aria-hidden="true">STAND NAME<b>「SHADOW RUNNER」</b></p>
+        <div class="face" aria-hidden="true">
+          <img class="face-sky" src="assets/panels/p09/bg.webp?v=25" alt="" loading="lazy">
+          <div class="art"><img src="assets/panels/stand/head.webp?v=3" alt="" loading="lazy"><div class="rings"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="knife-shot" aria-hidden="true">
+          <img class="field" src="assets/panels/stand/field.webp?v=1" alt="" loading="lazy">
+          <img class="knife" src="assets/panels/stand/knife-b.webp?v=2" alt="">
+          <img class="knife" src="assets/panels/stand/knife-a.webp?v=2" alt="">
+          <img class="knife" src="assets/panels/stand/knife.webp?v=2" alt="">
+          <img class="knife" src="assets/panels/stand/knife-d.webp?v=2" alt="">
+          <span class="sfx shu">シュッ</span>
+          <span class="sfx zuba">ズバッ!</span>
+        </div>
+        <div class="ghosts" aria-hidden="true"><img src="assets/panels/stand/dash.webp?v=3" alt=""><img src="assets/panels/stand/dash.webp?v=3" alt=""></div>
+        <img class="dash" src="assets/panels/stand/dash.webp?v=3" alt="" aria-hidden="true" loading="lazy">
+        <div class="the-end">
+          <p class="end-title">THE END…?<span aria-hidden="true">ゴゴ</span></p>
+          <button class="again" type="button">↺ Read again</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <dialog id="dlg-about" class="bubble-dialog" data-lenis-prevent aria-labelledby="dlg-about-h">
   <button class="close" aria-label="Close">✕</button>
-  <h2 id="dlg-about-h">About me</h2>
+  <h2 id="dlg-about-h">About Me</h2>
   <div class="body">
-    <p>Hi, I'm Liang Wei. I make things, love songs, and take naps — this comic is me.</p>
+    <p>Hi, I'm Liang Wei.</p>
+    <p>An INFP with a head full of thoughts, a soft spot for art, and an unreasonable appreciation for memes.</p>
+    <p>I love imagining things, exploring random ideas, and finding beauty in little details that others might overlook. Sometimes I'm overthinking the meaning of life; other times, I'm laughing at something completely stupid on the internet.</p>
+    <p>I enjoy creating things, collecting inspiration, and letting my curiosity take me wherever it wants.</p>
+    <p><strong>A little dreamy, occasionally chaotic, but always curious.</strong></p>
   </div>
 </dialog>
 
 <dialog id="dlg-mv" class="bubble-dialog" data-lenis-prevent aria-labelledby="dlg-mv-h">
   <button class="close" aria-label="Close">✕</button>
-  <h2 id="dlg-mv-h">Music video</h2>
+  <h2 id="dlg-mv-h">Music Video</h2>
   <div class="body">
     <video controls playsinline preload="none" data-poster="assets/media/mv-poster.webp?v=28" data-src="assets/media/mv.mp4?v=27"></video>
   </div>
@@ -224,6 +268,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script type="module" src="js/main.js?v=35"></script>
+<script type="module" src="js/main.js?v=63"></script>
 </body>
 </html>

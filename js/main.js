@@ -173,16 +173,127 @@ scene("s8", (tl, q) => {
     .to(q(".night"), { opacity: .82, duration: .12 }, .88);
 });
 
-// 09 — sky drifts with its clouds; labels pop onto four of them (About me, Music video, Résumé, Contact)
+// 10 — post-credits, for those who scroll past the clouds: the camera comes down from p09's sky to him
+// asleep, and his Stand wakes beside him. Out of p08's night: Shadow Runner stands beside him,
+// person-sized; the camera starts on its feet by his head and tilts up its body; close on its face;
+// it dashes around dodging bullets while he sleeps on; then the camera pushes up into the sky.
+scene("stand", (tl, q) => {
+  const world = q(".world"), stand = q(".w-stand"), ghosts = [...document.querySelectorAll("#stand .ghosts img")];
+  // from p09's parted clouds: the camera comes down out of the sky to him, asleep in the grass
+  tl.fromTo(world, { yPercent: 0, xPercent: 0, "--fx": 57 }, { yPercent: -76.2, duration: .11, ease: "power2.inOut" }, 0)
+    // ...and the Stand materialises beside him (silhouette -> inked), person-sized
+    .fromTo(stand, { autoAlpha: 0, filter: "brightness(0)" }, { autoAlpha: 1, filter: "brightness(1)", duration: .07 }, .1)
+    .fromTo(q(".stand-shadow"), { scaleX: .3, autoAlpha: 0 }, { scaleX: 1, autoAlpha: 1, duration: .05 }, .1)
+    .fromTo("#stand .dodo span", { autoAlpha: 0, scale: 2 }, { autoAlpha: 1, scale: 1, duration: .04, stagger: .02, ease: "back.out(2)" }, .12)
+    // tilt from its feet by his head all the way up to its head
+    .to(world, { yPercent: -7.1, xPercent: portrait ? 0 : -32, "--fx": 90, duration: .17, ease: "power1.inOut" }, .15)
+    .to(q(".dodo"), { autoAlpha: 0, duration: .04 }, .24)
+    .fromTo(q(".stand-name"), { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, duration: .05, ease: "power2.out" }, .27)
+    // close on its face
+    .fromTo(q(".face"), { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: .05, ease: "power2.out" }, .34)
+    .fromTo(q(".speed"), { opacity: 0 }, { opacity: 1, duration: .05 }, .34)
+    .to(q(".stand-name"), { autoAlpha: 0, duration: .03 }, .34)
+    .set([stand, q(".stand-shadow")], { autoAlpha: 0 }, .4)                       // it leaves its post
+    .to(q(".face"), { autoAlpha: 0, duration: .03 }, .5)
+    // the knife shot (wide: him asleep in the field). Knives fly in at him...
+    .fromTo(q(".field"), { autoAlpha: 0 }, { autoAlpha: 1, duration: .02 }, .5)
+    .fromTo(q(".field"), { scale: 1.04 }, { scale: 1.12, duration: .32, ease: "none" }, .5)
+    .to(q(".speed"), { opacity: 0, duration: .02 }, .5);
+  // knives (all drawn pointing right): each is rotated to its direction of flight, measured in screen px
+  const knives = [...document.querySelectorAll("#stand .knife")];
+  const box = q(".sframe").getBoundingClientRect(), W = box.width || 16, H = box.height || 9;
+  const aim = (x0, y0, x1, y1) => Math.atan2((y1 - y0) * H, (x1 - x0) * W) * 180 / Math.PI;
+  const from = [[112, -8], [-12, 4], [114, 46], [-14, 60]];     // thrown from off-frame [left %, top %]
+  const near = [[58, 52], [42, 50], [60, 60], [41, 62]];        // just short of him (he's at the centre)
+  const hit  = [[53, 36], [46, 40], [55, 48], [45, 52]];        // ...at the Stand, now in front of him
+  const away = [[118, -20], [-22, -14], [120, 96], [-20, 108]]; // knocked away
+  knives.forEach((k, i) => {
+    const [x, y] = from[i], [nx, ny] = near[i];
+    tl.fromTo(k, { left: `${x}%`, top: `${y}%`, rotation: aim(x, y, nx, ny), scale: .6, xPercent: -50, yPercent: -50, autoAlpha: 1 },
+        { left: `${nx}%`, top: `${ny}%`, scale: 1, autoAlpha: 1, duration: .07, ease: "power1.out", immediateRender: false }, .52 + i * .01)
+      // the Stand is in the way now: they come at it, towards the camera
+      .to(k, { left: `${hit[i][0]}%`, top: `${hit[i][1]}%`, rotation: aim(nx, ny, hit[i][0], hit[i][1]) + (i % 2 ? -8 : 8),
+        scale: 1.6, duration: .05, ease: "power2.in" }, .65 + i * .008)
+      .to(k, { left: `${away[i][0]}%`, top: `${away[i][1]}%`, rotation: `+=${540 + i * 90}`, scale: 1.1, duration: .05, ease: "power2.out" }, .71 + i * .006)
+      .set(k, { autoAlpha: 0 }, .78);
+  });
+  tl.fromTo(q(".shu"), { autoAlpha: 0, scale: .5 }, { autoAlpha: 1, scale: 1, duration: .02, ease: "back.out(2)" }, .53)
+    .to(q(".shu"), { autoAlpha: 0, duration: .02 }, .6)
+    // the Stand dashes in front of him — nearer the camera, so much bigger than him
+    .fromTo(q(".dash"), { autoAlpha: 0, xPercent: -120, scale: .9 }, { autoAlpha: 1, xPercent: -55, scale: 1, duration: .04, ease: "power3.out" }, .6)
+    .fromTo(q(".speed"), { opacity: 0 }, { opacity: 1, duration: .03 }, .6)
+    .fromTo(ghosts, { left: i => (i ? "100%" : "-60%"), xPercent: -55, autoAlpha: .4 }, { left: "50%", autoAlpha: .4, duration: .04, ease: "power2.out", immediateRender: false }, .595)
+    .to(ghosts, { autoAlpha: 0, duration: .015 }, .635)
+    .fromTo(q(".zuba"), { autoAlpha: 0, scale: .4 }, { autoAlpha: 1, scale: 1, duration: .02, ease: "back.out(2.5)" }, .705)
+    .to(q(".dash"), { x: 10, duration: .005, repeat: 5, yoyo: true, ease: "none" }, .705)       // the hit
+    .to(q(".zuba"), { autoAlpha: 0, duration: .03 }, .77)
+    .to(q(".speed"), { opacity: 0, duration: .04 }, .78)
+    // he sleeps on, the Stand on guard. THE END…?
+    .fromTo(q(".the-end"), { autoAlpha: 0 }, { autoAlpha: 1, duration: .06 }, .84)
+    .fromTo(q(".end-title"), { scale: 1.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .05, ease: "back.out(1.8)" }, .85)
+    .fromTo(q(".again"), { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .05 }, .9);
+});
+
+// GATE — the first time a visitor reaches the clouds going down, the page holds there (all four links
+// and 「…ゴゴゴ ↓」 showing), however fast they came: a trackpad glide or phone flick can't carry them past
+// the about "ending" into the post-credits scene. A fresh scroll after the flick has died continues.
+const GATE_AT = .82;                                   // s9 progress: labels + hint are up
+let gatePassed = location.search.includes("nogate");   // ?nogate: skip it (debugging)
+const s9 = document.getElementById("s9");
+const gateY = () => s9.offsetTop + (s9.offsetHeight - innerHeight) * GATE_AT;
+ScrollTrigger.create({
+  trigger: s9, start: () => `top+=${(s9.offsetHeight - innerHeight) * GATE_AT} top`,
+  onEnter: () => { if (!gatePassed && !reduceMotion) hold(); else gatePassed = true; },
+});
+function hold() {
+  gatePassed = true;
+  const y = gateY(), root = document.documentElement;
+  if (lenis) { lenis.scrollTo(y, { immediate: true, force: true }); lenis.stop(); }
+  root.classList.add("hold");                          // stops wheel/trackpad and most touch momentum
+  window.scrollTo(0, y);
+  const pin = () => { if (Math.abs(scrollY - y) > 1) window.scrollTo(0, y); };   // iOS flick momentum
+  addEventListener("scroll", pin, { passive: true });
+  let t;
+  const events = ["wheel", "touchmove", "keydown"];
+  const release = () => {
+    root.classList.remove("hold"); lenis?.start();
+    removeEventListener("scroll", pin);
+    events.forEach(e => removeEventListener(e, quiet));
+  };
+  const quiet = () => { clearTimeout(t); t = setTimeout(release, 450); };   // input stopped: let go
+  events.forEach(e => addEventListener(e, quiet, { passive: true }));
+  quiet();
+}
+
+// read the comic again: back to page one (smoothly, unless the visitor prefers less motion)
+document.querySelector("#stand .again").addEventListener("click", () => {
+  gatePassed = false;                                  // a new read stops at the clouds again
+  if (lenis) lenis.scrollTo(0, { duration: 3 });
+  else window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+// 09 — sky drifts with its clouds; labels pop onto four of them (About Me, Music Video, Résumé, Contact).
+// Opens in p08's night, which lifts into morning. The about "ending"; a faint 「…ゴゴゴ」 hints that there's more below (the Stand post-credits scene).
 scene("s9", (tl, q) => {
-  wipe(tl, [q(".frame"), q(".cloud-layer")], "inset(0 0 100% 0)");
+  // no wipe (it left the screen blank at the hand-over): the sky is there from the first pixel, still
+  // dark from p08's night, and morning comes up
+  tl.fromTo(q(".dawn"), { opacity: .82 }, { opacity: 0, duration: .16, ease: "power1.in" }, 0);
   // desktop: the clouds ride the sky's drift; portrait: the sky pans behind clouds laid out on screen
   tl.fromTo(portrait ? q(".sky") : [q(".sky"), q(".clouds")], { scale: 1.18, xPercent: -5 }, { scale: 1.08, xPercent: 5 }, 0);
   pan(tl, q(".frame"), [[0, 45], [0, 62, 1]]);
   tl
     .fromTo("#s9 .cloud span", { autoAlpha: 0, scale: .4 },
       { autoAlpha: 1, scale: 1, duration: .1, stagger: .04, ease: "back.out(2)" }, .3)
-    .fromTo(q(".cloud-caption"), { autoAlpha: 0 }, { autoAlpha: 1, duration: .1 }, .55);
+    .fromTo(q(".cloud-caption"), { autoAlpha: 0 }, { autoAlpha: 1, duration: .1 }, .55)
+    .fromTo(q(".egg-hint"), { autoAlpha: 0 }, { autoAlpha: 1, duration: .06 }, .74)
+    // (the page holds here on the first visit — see GATE below.) Then the clouds part (散开) and the
+    // sky tilts down, towards the ground where the Stand scene picks up.
+    .to(["#s9 .cloud span", q(".cloud-caption"), q(".egg-hint")], { autoAlpha: 0, duration: .04 }, .86)
+    .to(q('[data-open="dlg-about"]'),   { xPercent: -95, yPercent: 8,   autoAlpha: 0, duration: .13, ease: "power1.in" }, .87)
+    .to(q('[data-open="dlg-mv"]'),      { xPercent: -15, yPercent: -140, autoAlpha: 0, duration: .13, ease: "power1.in" }, .87)
+    .to(q('[data-open="dlg-resume"]'),  { xPercent: 95,  yPercent: 6,   autoAlpha: 0, duration: .13, ease: "power1.in" }, .87)
+    .to(q('[data-open="dlg-contact"]'), { xPercent: 10,  yPercent: 220, autoAlpha: 0, duration: .13, ease: "power1.in" }, .87)
+    .to(q(".sky"), { yPercent: -7, duration: .13, ease: "power1.in" }, .87);
 });
 
 initOverlays({

@@ -1,0 +1,108 @@
+/* ---------- 08½ Stand interlude ----------
+   .world is a tall strip — p09's sky on top, p08's field (the boy asleep) below — with the Stand
+   standing in the field, looming up into the sky. The timeline moves the camera over it (tilt
+   down from the Stand's head to the boy, later push back up into the sky). Close-ups and the
+   dash play on top. .sframe is 16:9 on desktop, the whole screen in portrait. */
+.sframe {
+  position: absolute; inset: 0; overflow: hidden;
+  background: var(--paper); color: var(--ink);
+  outline: 3px solid var(--ink);
+}
+.sframe > * { position: absolute; }
+
+/* World = 4.2 frame-heights tall. His head fills ~45% of the frame and the Stand's head is ~1/8 of
+   its height, so a person-sized Stand beside him is ~3.6 frames tall (85.7% of the world).
+   Camera (js): yPercent -76.2 = on him and its feet, -7.1 = its head, -67.6 = the sky just above him. */
+.world { left: 0; top: 0; width: 100%; height: 420%; will-change: transform; }
+.world > * { position: absolute; }
+.w-sky { left: -4%; top: 0; width: 150%; height: 79.8%; object-fit: cover; } /* overscan: the inpainted sky has rough edges */
+.w-ground { left: 0; top: 76.19%; width: 100%; height: 23.81%;   /* exactly one frame */
+  -webkit-mask: linear-gradient(transparent, #000 8%); mask: linear-gradient(transparent, #000 8%); }
+.w-ground img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.w-stand { left: 56%; bottom: 2.4%; height: 85.7%; width: auto; will-change: transform, filter; }
+.stand-shadow { left: 50%; bottom: 1.6%; width: 62%; height: 1.4%; transform-origin: 50% 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.55) 50%, transparent); }
+
+/* ink speed lines radiating out, for the fast beats */
+.speed {
+  inset: -10%; z-index: 6; opacity: 0; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(17,17,17,.5) 0 .5deg, transparent .5deg 5deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 38%, #000 75%);
+          mask: radial-gradient(closest-side, transparent 38%, #000 75%);
+}
+/* 「ドドド」 lettering (own design), ink with a white edge like the cover's 「ゴゴ」 */
+.dodo { left: 5%; top: 14%; display: grid; gap: .1em; z-index: 4;
+  font: 900 clamp(40px, 7vw, 120px)/.9 "Anton", sans-serif; color: var(--ink); transform: skew(-8deg);
+  text-shadow: 3px 3px 0 #fff, -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff; }
+.dodo span { display: block; animation: dodo 1s ease-in-out infinite; }
+.dodo span:nth-child(2) { animation-delay: .15s; margin-left: .35em; }
+.dodo span:nth-child(3) { animation-delay: .3s; }
+@keyframes dodo { 50% { transform: scale(1.1) translateX(4px); } }
+.stand-name { left: 4%; bottom: 6%; z-index: 4; padding: .5em .8em; border: 2px solid var(--ink); background: #fff;
+  box-shadow: 4px 4px 0 var(--ink); white-space: nowrap;
+  font: 600 clamp(10px, 1vw, 14px)/1.5 "Shippori Mincho", serif; letter-spacing: .25em; }
+.stand-name b { display: block; font-size: 1.7em; letter-spacing: .08em; }
+
+/* close on its face: sky behind, rings from the ear module */
+.face { inset: 0; z-index: 5; visibility: hidden; display: flex; justify-content: center; align-items: flex-end; }
+.face-sky { position: absolute; left: -4%; top: 0; width: 108%; height: 100%; object-fit: cover; }
+.face .art { position: relative; height: 94%; aspect-ratio: 1142 / 1194; max-width: 100%; }
+.face .art img { width: 100%; height: 100%; display: block; }
+.rings { position: absolute; left: 40%; top: 24%; width: 0; height: 0; }
+.rings i { position: absolute; left: -9vmin; top: -9vmin; width: 18vmin; height: 18vmin; border-radius: 50%;
+  border: 3px solid var(--ink); animation: ring 1.6s ease-out infinite; opacity: 0; }
+.rings i:nth-child(2) { animation-delay: .53s; }
+.rings i:nth-child(3) { animation-delay: 1.06s; }
+@keyframes ring { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+
+/* the knife shot: wide shot of him asleep in the field; knives fly at him, the Stand dashes in front
+   (it's nearer the camera, so far bigger than him) and the knives turn on it. Children are layered
+   individually (no z-index on the wrapper) so knives can pass in front of the Stand. */
+.knife-shot { inset: 0; pointer-events: none; }
+.knife-shot > * { position: absolute; }
+.field { inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 5; visibility: hidden; }
+.knife { left: 0; top: 0; width: 15%; z-index: 8; visibility: hidden; will-change: transform; }
+.sfx { z-index: 8; visibility: hidden; color: var(--ink); transform: skew(-10deg) rotate(-8deg);
+  font: 900 clamp(26px, 4.6vw, 80px)/1 "Anton", sans-serif; letter-spacing: .02em;
+  text-shadow: 3px 3px 0 #fff, -3px -3px 0 #fff, 3px -3px 0 #fff, -3px 3px 0 #fff; }
+.sfx.shu  { right: 8%; top: 12%; }
+.sfx.zuba { left: 56%; top: 14%; font-size: clamp(36px, 7vw, 120px); }
+.ghosts { inset: 0; z-index: 6; pointer-events: none; }
+.ghosts img { position: absolute; top: 14%; left: 0; height: 80%; filter: brightness(0); opacity: 0; }
+.dash { left: 50%; top: 12%; height: 84%; width: auto; z-index: 7; visibility: hidden; }  /* js: xPercent -55 puts its torso on the centre line */
+
+
+/* the end card: he sleeps on, the Stand on guard — and a way back to page one */
+.the-end {
+  inset: 0; z-index: 10; visibility: hidden;
+  display: grid; place-content: center; justify-items: center; gap: 1.2em;
+  background: radial-gradient(closest-side, rgba(232,229,222,.92) 40%, rgba(232,229,222,.55) 75%, rgba(232,229,222,.2));
+}
+.end-title { position: relative; color: var(--ink); transform: skew(-8deg);
+  font: 400 clamp(40px, 8vw, 132px)/.9 "Anton", sans-serif; letter-spacing: .03em;
+  text-shadow: 4px 4px 0 #fff, -4px -4px 0 #fff, 4px -4px 0 #fff, -4px 4px 0 #fff; }
+.end-title span { position: absolute; right: -1.6em; top: -.5em; font: 800 .32em/1 "Shippori Mincho", serif;
+  transform: rotate(-10deg); animation: dodo 1s ease-in-out infinite; }
+.again {
+  padding: .7em 1.4em; border: 3px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff;
+  box-shadow: 4px 4px 0 var(--ink); cursor: pointer; pointer-events: auto;
+  font: 800 clamp(14px, 1.4vw, 20px)/1 "Shippori Mincho", serif; letter-spacing: .08em;
+}
+.again:hover, .again:focus-visible { background: #fff; color: var(--ink); }
+.again:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
+
+/* portrait: the whole screen; the Stand stands centred over him */
+@media (max-aspect-ratio: 1/1) {
+  .sframe { outline: 0; }
+  /* the strip keeps its 16:9 shape (same layout as desktop) and pans: --fx = world x on screen centre */
+  .world { width: calc(100svh * 16 / 9); left: calc(50vw - var(--fx, 57) * 100svh * 16 / 900); }
+  .dodo { top: 12%; }
+  .stand-name { left: 4%; bottom: 4%; }
+  .face .art { height: 70%; max-width: none; }
+  .field { object-position: 50% 50%; }
+  .dash { top: 10%; height: 70%; }
+  .ghosts img { top: 10%; height: 66%; }
+  .knife { width: 34%; }
+  .sfx.zuba { left: 18%; top: 14%; }
+}
+@media (prefers-reduced-motion: reduce) { .dodo span, .rings i, .end-title span { animation: none; } }

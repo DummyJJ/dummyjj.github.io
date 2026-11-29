@@ -3,6 +3,7 @@
    were (box = left/top/width in % of the frame, printed by the build). Each floats on its own.
    Only the label + a hotspot around it take clicks: the cloud boxes overlap, so the whole
    transparent box can't be the target. */
+.dawn { position: absolute; inset: 0; background: #0b0b0d; opacity: .82; pointer-events: none; }  /* = p08's .night */
 .cloud-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .clouds { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
 .cloud {
@@ -38,17 +39,28 @@
   font: 700 12px/1 system-ui, sans-serif; letter-spacing: .3em; white-space: nowrap;
   visibility: hidden;
 }
-@media (prefers-reduced-motion: reduce) { .cloud { animation: none; } }
+/* nudge under the clouds: there's more (the Stand post-credits scene) */
+.egg-hint {
+  position: absolute; right: 0; top: calc(100% + 1em);   /* on the caption's line, at the right */
+  font: 800 14px/1 "Shippori Mincho", serif; letter-spacing: .2em; white-space: nowrap; opacity: .7;
+  animation: egg 1.8s ease-in-out infinite; visibility: hidden;
+}
+.egg-hint small { font: 700 10px/1 system-ui, sans-serif; letter-spacing: .3em; margin-left: .6em; text-transform: uppercase; }
+@keyframes egg { 50% { opacity: .35; transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .cloud, .egg-hint { animation: none; } }
 
 /* portrait: the sky pans behind, and the four clouds are laid out down the screen
    (the sky has its clouds painted out, so they can sit anywhere) */
 @media (max-aspect-ratio: 1/1) {
-  .cloud[data-open="dlg-mv"]      { --x: 18%;  --y: 4%;  --w: 86%; }
+  /* mv + contact were cut by the panel's top / bottom edge in the drawing: keep those cut edges on the
+     screen's edge so nothing hangs in the air */
+  .cloud[data-open="dlg-mv"]      { --x: 18%;  --y: -1%; --w: 86%; }
   .cloud[data-open="dlg-about"]   { --x: -10%; --y: 17%; --w: 88%; }
   .cloud[data-open="dlg-resume"]  { --x: 34%;  --y: 42%; --w: 72%; }
-  .cloud[data-open="dlg-contact"] { --x: 2%;   --y: 84%; --w: 76%; }
+  .cloud[data-open="dlg-contact"] { --x: 2%; --w: 96%; --ly: 42%; top: auto; bottom: -1%; }
   .cloud span { font-size: 15px; }
-  .cloud-caption { top: auto; bottom: 2.5%; }
+  .cloud-caption { top: auto; bottom: calc(15vw + 30px); }   /* just above the contact cloud (~14.5vw tall) */
+  .egg-hint { top: auto; bottom: calc(15vw + 8px); right: auto; left: 50%; translate: -50% 0; }
 }
 
 /* ---------- speech-bubble dialogs ---------- */
@@ -70,6 +82,7 @@ html.modal-open { overflow: hidden; }
 }
 .bubble-dialog h2 { font-size: clamp(22px, 3vw, 36px); font-weight: 800; margin-bottom: .6em; }
 .bubble-dialog p, .bubble-dialog li { line-height: 1.7; font-size: clamp(15px, 1.4vw, 18px); }
+.bubble-dialog .body p + p { margin-top: .9em; }
 .bubble-dialog ul { list-style: none; display: grid; gap: .5em; }
 .bubble-dialog a { color: var(--ink); font-weight: 800; }
 .bubble-dialog .close {
@@ -79,7 +92,7 @@ html.modal-open { overflow: hidden; }
 }
 .bubble-dialog .body { max-height: calc(88vh - 7rem); overflow: auto; }
 .bubble-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(88vh - 9rem); background: #111; outline: 3px solid var(--ink); }
-.bubble-dialog iframe { display: block; width: 100%; height: calc(88vh - 13rem); border: 3px solid var(--ink); background: #f2efe8; }
+.bubble-dialog iframe { display: block; width: 100%; height: calc(88vh - 13rem); border: 3px solid var(--ink); background: var(--paper); }
 .pdf-actions { display: flex; gap: 1em; flex-wrap: wrap; margin-top: 1em; }
 .pdf-actions a {
   padding: .6em 1.1em; border: 3px solid var(--ink); border-radius: 999px; text-decoration: none;

@@ -1,11 +1,13 @@
 :root {
-  --paper: #f2efe8;
+  --paper: #e8e5de;   /* cream paper, slightly grey */
   --ink: #111;
-  --accent: #c8102e;
+  --accent: #e9eb72;
   --frame-w: min(92vw, calc(78svh * 16 / 9)); /* 16:9 frame that fits the screen; svh = Safari's toolbar can't make it jump */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html.lenis, html.lenis body { height: auto; }
+html.hold { overflow: hidden; }   /* the one-time stop at the clouds (js/main.js GATE). Not on body: that
+                                   would make body a scroll box and break every sticky stage (blank screen) */
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 body {
