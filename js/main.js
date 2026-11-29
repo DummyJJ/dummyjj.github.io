@@ -207,15 +207,22 @@ scene("stand", (tl, q) => {
   const near = [[58, 52], [42, 50], [60, 60], [41, 62]];        // just short of him (he's at the centre)
   const hit  = [[53, 36], [46, 40], [55, 48], [45, 52]];        // ...at the Stand, now in front of him
   const away = [[118, -20], [-22, -14], [120, 96], [-20, 108]]; // knocked away
+  // Every leg is a fromTo with explicit start AND end values. A plain .to() records its start the first
+  // time it plays; after a fast scroll or a jump that can be a stale spot, and the knife replays from
+  // the wrong place on later scrolls.
   knives.forEach((k, i) => {
-    const [x, y] = from[i], [nx, ny] = near[i];
-    tl.fromTo(k, { left: `${x}%`, top: `${y}%`, rotation: aim(x, y, nx, ny), scale: .6, xPercent: -50, yPercent: -50, autoAlpha: 1 },
-        { left: `${nx}%`, top: `${ny}%`, scale: 1, autoAlpha: 1, duration: .07, ease: "power1.out", immediateRender: false }, .52 + i * .01)
+    const [x, y] = from[i], [nx, ny] = near[i], [hx, hy] = hit[i], [ax, ay] = away[i];
+    const r1 = aim(x, y, nx, ny), r2 = aim(nx, ny, hx, hy) + (i % 2 ? -8 : 8), r3 = r2 + 540 + i * 90;
+    const at = { left: `${nx}%`, top: `${ny}%`, rotation: r1, scale: 1 };
+    const atHit = { left: `${hx}%`, top: `${hy}%`, rotation: r2, scale: 1.6 };
+    const leg = { xPercent: -50, yPercent: -50, autoAlpha: 1, immediateRender: false };
+    tl.fromTo(k, { ...leg, left: `${x}%`, top: `${y}%`, rotation: r1, scale: .6 },
+        { ...leg, ...at, duration: .08 - i * .01, ease: "none" }, .52 + i * .01)          // ends at .60
       // the Stand is in the way now: they come at it, towards the camera
-      .to(k, { left: `${hit[i][0]}%`, top: `${hit[i][1]}%`, rotation: aim(nx, ny, hit[i][0], hit[i][1]) + (i % 2 ? -8 : 8),
-        scale: 1.6, duration: .05, ease: "power2.in" }, .65 + i * .008)
-      .to(k, { left: `${away[i][0]}%`, top: `${away[i][1]}%`, rotation: `+=${540 + i * 90}`, scale: 1.1, duration: .05, ease: "power2.out" }, .71 + i * .006)
-      .set(k, { autoAlpha: 0 }, .78);
+      .fromTo(k, { ...leg, ...at }, { ...leg, ...atHit, duration: .06 + i * .008, ease: "power1.in" }, .60)   // no pause
+      .fromTo(k, { ...leg, ...atHit },
+        { ...leg, left: `${ax}%`, top: `${ay}%`, rotation: r3, scale: 1.1, duration: .05, ease: "power2.out" }, .66 + i * .008)
+      .set(k, { autoAlpha: 0 }, .74);
   });
   tl.fromTo(q(".shu"), { autoAlpha: 0, scale: .5 }, { autoAlpha: 1, scale: 1, duration: .02, ease: "back.out(2)" }, .53)
     .to(q(".shu"), { autoAlpha: 0, duration: .02 }, .6)
@@ -224,8 +231,8 @@ scene("stand", (tl, q) => {
     .fromTo(q(".speed"), { opacity: 0 }, { opacity: 1, duration: .03 }, .6)
     .fromTo(ghosts, { left: i => (i ? "100%" : "-60%"), xPercent: -55, autoAlpha: .4 }, { left: "50%", autoAlpha: .4, duration: .04, ease: "power2.out", immediateRender: false }, .595)
     .to(ghosts, { autoAlpha: 0, duration: .015 }, .635)
-    .fromTo(q(".zuba"), { autoAlpha: 0, scale: .4 }, { autoAlpha: 1, scale: 1, duration: .02, ease: "back.out(2.5)" }, .705)
-    .to(q(".dash"), { x: 10, duration: .005, repeat: 5, yoyo: true, ease: "none" }, .705)       // the hit
+    .fromTo(q(".zuba"), { autoAlpha: 0, scale: .4 }, { autoAlpha: 1, scale: 1, duration: .02, ease: "back.out(2.5)" }, .66)
+    .to(q(".dash"), { x: 10, duration: .005, repeat: 5, yoyo: true, ease: "none" }, .66)       // the hit
     .to(q(".zuba"), { autoAlpha: 0, duration: .03 }, .77)
     .to(q(".speed"), { opacity: 0, duration: .04 }, .78)
     // he sleeps on, the Stand on guard. THE END…?
