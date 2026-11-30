@@ -54,6 +54,5 @@
 }
 
 .swipe-hint { animation: hint 1.4s ease-in-out infinite; }
-/* transform, not letter-spacing: no layout pass every frame while the player is open */
-@keyframes hint { 0%, 100% { transform: translateX(-50%) scaleX(1); opacity: .55; } 50% { transform: translateX(-50%) scaleX(1.18); opacity: 1; } }
+@keyframes hint { 0%, 100% { letter-spacing: .3em; opacity: .55; } 50% { letter-spacing: .5em; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .swipe-hint { animation: none; } }
