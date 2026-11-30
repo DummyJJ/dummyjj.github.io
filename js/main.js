@@ -329,4 +329,10 @@ if (touch) {
   });
 }
 
+// battery: only scenes on (or touching) the screen are "live". CSS pauses the looping animations
+// (ゴゴゴ, floating clouds, swipe hint…) and drops will-change GPU layers everywhere else.
+document.querySelectorAll(".scene").forEach(el => ScrollTrigger.create({
+  trigger: el, start: "top bottom", end: "bottom top", toggleClass: { targets: el, className: "live" },
+}));
+
 addEventListener("load", () => ScrollTrigger.refresh());

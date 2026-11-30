@@ -20,8 +20,7 @@ body {
 body::before {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
   background-image: radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.2px);
-  background-size: 4px 4px;
-  mix-blend-mode: multiply;
+  background-size: 4px 4px;   /* pure-black dots: plain alpha = multiply, minus a blend pass every frame */
 }
 
 /* ---------- scene scaffolding ----------
@@ -55,7 +54,11 @@ body::before {
 .frame::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image: radial-gradient(rgba(0,0,0,.18) .7px, transparent 1px);
-  background-size: 3px 3px; mix-blend-mode: multiply; opacity: .35;
+  background-size: 3px 3px; opacity: .35;
+}
+/* battery: off-screen scenes (no .live, js/main.js) pause their loops and give up their GPU layers */
+.scene:not(.live) *, .scene:not(.live) *::before, .scene:not(.live) *::after {
+  animation-play-state: paused !important; will-change: auto !important;
 }
 .layer {
   position: absolute; inset: 0; width: 100%; height: 100%;
